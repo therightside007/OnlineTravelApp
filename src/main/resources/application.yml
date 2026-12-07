@@ -1,0 +1,29 @@
+server:
+  port: ${PORT:3001}
+  tomcat:
+    max-http-form-post-size: 50MB
+    max-swallow-size: 50MB
+    connection-timeout: 600000
+
+spring:
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://127.0.0.1:27017/miitoTravel}
+      auto-index-creation: false
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+  web:
+    resources:
+      add-mappings: false
+
+app:
+  node-root: ${NODE_ROOT:..}
+  jwt-secret: ${JWT_SECRET:a1A!s2S@d3D#f4F$}
+  jwt-expiration-ms: 86400000
+  socket-port: ${SOCKET_PORT:9092}
